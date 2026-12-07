@@ -4,9 +4,11 @@ return [
     'connection' => env('JOURNEY_BUILDER_DB_CONNECTION', env('DB_CONNECTION', 'sqlsrv')),
     'source_table' => env('JOURNEY_BUILDER_SOURCE_TABLE', 'member_data'),
     'route_prefix' => env('JOURNEY_BUILDER_ROUTE_PREFIX', 'journeys'),
-    // auth requires an authenticated Laravel user. local permits only loopback in APP_ENV=local.
+    // gate/auth use the host application; basic uses HTTP Basic credentials; local is loopback-only in APP_ENV=local.
     'dashboard_access' => env('JOURNEY_BUILDER_DASHBOARD_ACCESS', 'gate'),
     'dashboard_gate' => env('JOURNEY_BUILDER_DASHBOARD_GATE', 'manage-journeys'),
+    'basic_username' => env('JOURNEY_BUILDER_BASIC_USERNAME', ''),
+    'basic_password' => env('JOURNEY_BUILDER_BASIC_PASSWORD', ''),
     'auto_schedule' => env('JOURNEY_BUILDER_AUTO_SCHEDULE', false),
     // Enable only AFTER applying v3.1 migration and configuring a permanent hash key.
     'retention' => [

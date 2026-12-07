@@ -38,7 +38,7 @@ php artisan journey-builder:prune --flow=3 --batch=200 --commit
 
 Retry and prune are operations with side effects only with `--commit`. Retrying does not send immediately: the next `tick` does. Failed/unknown runs are retained. Unknown SMS/API responses cannot be re-sent by the retry action because HTTP uncertainty does not prove non-delivery.
 
-Dashboard requires host authentication/authorization; default is a Laravel Gate, with loopback-local-only development mode. SMS and API senders are disabled by default. The package deliberately does not distribute a font binary: copy your own licensed Vazirmatn font to the published assets path if desired.
+Dashboard defaults to host Gate authorization, and also supports host auth, HTTP Basic with explicit credentials, or loopback-local-only development mode. SMS and API senders are disabled by default. The package deliberately does not distribute a font binary: copy your own licensed Vazirmatn font to the published assets path if desired.
 
 
 ## v3.3: per-journey recipient and manual test enrollment
