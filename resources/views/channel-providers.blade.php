@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ $kind==='email'?'پنل‌های ایمیل':'پنل‌های وب‌پوش نوتیفیکیشن' }} | Journey Builder</title>
-<link rel="stylesheet" href="{{ asset('vendor/journey-builder/style.css') }}">
-<link rel="stylesheet" href="{{ asset('vendor/journey-builder/journey-builder-pro.css') }}">
+<link rel="stylesheet" href="{{ rtrim(config('journey_builder.asset_base_url'), '/') }}/css/style.css">
+<link rel="stylesheet" href="{{ rtrim(config('journey_builder.asset_base_url'), '/') }}/css/journey-builder-pro.css">
 <style>
 .channel-wrap{max-width:1250px;margin:28px auto;padding:0 20px}.channel-card{background:#fff;border:1px solid #e2e9f3;border-radius:15px;margin:16px 0;padding:23px;box-shadow:0 5px 19px #17264b08}.channel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:16px 0}.channel-grid label{display:flex;flex-direction:column;gap:7px;font-size:13px}.channel-grid input,.channel-grid select{padding:11px;border:1px solid #c8d4e5;border-radius:9px;min-width:0;font:inherit}.channel-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.channel-note{color:#61728a;font-size:13px;line-height:2}.channel-warning{background:#fff5e0;padding:13px 18px;border-radius:10px;color:#875500;line-height:2}.channel-pill{background:#e9f7f0;border-radius:30px;padding:4px 9px;font-size:12px}
 </style>

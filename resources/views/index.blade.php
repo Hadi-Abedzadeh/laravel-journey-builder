@@ -1,5 +1,5 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}"><title>مدیریت جرنی‌ها</title><link rel="stylesheet" href="{{ asset('vendor/journey-builder/style.css') }}">
-<link rel="stylesheet" href="{{ asset('vendor/journey-builder/journey-builder-pro.css') }}?v=3.4.4">
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}"><title>مدیریت جرنی‌ها</title><link rel="stylesheet" href="{{ rtrim(config('journey_builder.asset_base_url'), '/') }}/css/style.css">
+<link rel="stylesheet" href="{{ rtrim(config('journey_builder.asset_base_url'), '/') }}/css/journey-builder-pro.css?v=3.4.4">
 </head><body>
 @include('journey-builder::partials.nav', ['active' => 'journeys'])
 <main class="wrap"><div class="heading"><div><h1>مدیریت جرنی‌ها</h1><div class="subtle">جرنی‌ها مستقل هستند؛ فعال/غیرفعال کردن یک جرنی، اجرای جرنی‌های دیگر را تغییر نمی‌دهد.</div></div><div class="pill">تعداد جرنی‌ها: {{ number_format($flows->total()) }}</div></div>

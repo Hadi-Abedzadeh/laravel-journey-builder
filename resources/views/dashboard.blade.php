@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>ویرایش جرنی | {{ $flow->title }}</title>
-    <link rel="stylesheet" href="{{ asset('vendor/journey-builder/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('vendor/journey-builder/journey-builder-pro.css') }}?v=3.4.16">
+    <link rel="stylesheet" href="{{ rtrim(config('journey_builder.asset_base_url'), '/') }}/css/style.css">
+    <link rel="stylesheet" href="{{ rtrim(config('journey_builder.asset_base_url'), '/') }}/css/journey-builder-pro.css?v=3.4.16">
 </head>
 <body>
     @include('journey-builder::partials.nav', ['active' => 'journeys'])
@@ -97,7 +97,7 @@
     <div class="toast" id="toast" role="status"></div>
 
     <script>window.JB_UI = {{ \Illuminate\Support\Js::from($ui) }};</script>
-    <script src="{{ asset('vendor/journey-builder/builder.js') }}?v=3.4.16" defer></script>
+    <script src="{{ rtrim(config('journey_builder.asset_base_url'), '/') }}/js/builder.js?v=3.4.16" defer></script>
     @include('journey-builder::partials.footer')
 </body>
 </html>

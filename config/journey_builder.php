@@ -1,6 +1,8 @@
 <?php
 
 return [
+    // Public S3 prefix for CSS, JS and fonts; does not require a host .env change.
+    'asset_base_url' => 'https://s3.ir-thr-at1.arvanstorage.ir/farabi-amoozin/marketingplus/public/vendor/journey-builder',
     'connection' => env('JOURNEY_BUILDER_DB_CONNECTION', env('DB_CONNECTION', 'sqlsrv')),
     'source_table' => env('JOURNEY_BUILDER_SOURCE_TABLE', 'member_data'),
     'route_prefix' => env('JOURNEY_BUILDER_ROUTE_PREFIX', 'journeys'),
