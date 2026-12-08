@@ -8,10 +8,15 @@ use OpenJourney\LaravelJourneyBuilder\Http\Controllers\ChannelProviderController
 use OpenJourney\LaravelJourneyBuilder\Http\Controllers\ChannelLogsController;
 use OpenJourney\LaravelJourneyBuilder\Http\Controllers\ReadinessController;
 
+// Readiness is deliberately independent of the host's session/CSRF middleware.
+// An unavailable session driver must not hide SQL/Mongo diagnostics behind HTTP 500.
+// The same dashboard authentication policy is still enforced.
+Route::get(trim(config('journey_builder.route_prefix', 'journeys'), '/') . '/readiness', [ReadinessController::class, 'index'])
+    ->middleware(DashboardAccess::class)->name('jb.readiness');
+
 Route::middleware(['web', DashboardAccess::class])->prefix(config('journey_builder.route_prefix', 'journeys'))->name('jb.')->group(function () {
         Route::get('/',[JourneyBuilderController::class,'index'])->name('index');
         Route::get('/sms',[JourneyBuilderController::class,'smsIndex'])->name('sms');
-        Route::get('/readiness',[ReadinessController::class,'index'])->name('readiness');
         Route::get('/monitoring',[JourneyBuilderController::class,'monitoring'])->name('monitoring');
         Route::get('/channels/logs',[ChannelLogsController::class,'index'])->name('channels.logs');
         Route::get('/channels/{kind}/providers',[ChannelProviderController::class,'index'])->where('kind','email|webpush')->name('channels.index');

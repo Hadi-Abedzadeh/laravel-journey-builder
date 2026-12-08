@@ -19,6 +19,7 @@ final class ReadinessController extends Controller
     {
         $checks = [];
         try {
+            $checks['runtime'] = $this->runtimeCheck();
             $checks['sqlsrv'] = $this->checkSql();
             $checks['mongodb'] = $this->checkMongo();
         } catch (Throwable $e) {
@@ -41,6 +42,18 @@ final class ReadinessController extends Controller
                 ->header('Content-Type', 'text/html; charset=UTF-8')
                 ->header('Cache-Control', 'no-store, private');
         }
+    }
+
+    /** Safe runtime details; never expose secrets, hostnames or raw connection URIs. */
+    private function runtimeCheck(): array
+    {
+        return $this->result('ok', 'PHP / Laravel',
+            'PHP ' . PHP_VERSION
+            . '؛ pdo_sqlsrv: ' . (extension_loaded('pdo_sqlsrv') ? 'فعال' : 'غیرفعال')
+            . '؛ mongodb: ' . (extension_loaded('mongodb') ? 'فعال' : 'غیرفعال')
+            . '؛ MongoDB library: ' . (class_exists(\MongoDB\Client::class) ? 'نصب' : 'نصب نیست')
+            . '؛ اتصال انتخاب‌شده: ' . (preg_match('/^[a-zA-Z0-9_-]{1,60}$/', (string) config('journey_builder.connection','')) ? config('journey_builder.connection') : '(نامعتبر)'),
+            0);
     }
 
     private function checkSql(): array

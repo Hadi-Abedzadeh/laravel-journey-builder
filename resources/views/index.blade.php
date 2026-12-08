@@ -25,8 +25,32 @@
 <script>
 const csrf=document.querySelector('meta[name="csrf-token"]').content;
 function note(t,err=false){const el=document.getElementById('toast');el.textContent=t;el.style.background=err?'#b42d45':'#263b61';el.style.display='block';setTimeout(()=>el.style.display='none',5000)}
-async function send(url,body,method='POST'){const response=await fetch(url,{method,credentials:'same-origin',headers:{'X-CSRF-TOKEN':csrf,'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(Object.values(data.errors||{})[0]?.[0]||data.message||('HTTP '+response.status));return data}
-document.getElementById('new-btn').onclick=async()=>{const title=document.getElementById('new-title').value.trim();if(!title)return note('نام نمایشی جرنی را وارد کنید.',true);try{const r=await send(@json(route('jb.create')),{title});location.href=r.url}catch(e){note(e.message,true)}};
+async function send(url,body,method='POST'){
+ const response=await fetch(url,{method,credentials:'same-origin',headers:{'X-CSRF-TOKEN':csrf,'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+ const contentType=response.headers.get('content-type')||'';
+ if(!contentType.toLowerCase().includes('application/json')){
+   throw new Error('پاسخ سرور JSON نیست (HTTP '+response.status+'). مسیر، پروکسی و لاگ Laravel را بررسی کنید.');
+ }
+ const data=await response.json().catch(()=>{throw new Error('پاسخ JSON سرور نامعتبر است (HTTP '+response.status+').')});
+ if(!response.ok)throw new Error(Object.values(data.errors||{})[0]?.[0]||data.message||('HTTP '+response.status));
+ return data;
+}
+const builderUrlPattern=@json(route('jb.builder',['id'=>'__FLOW__']));
+document.getElementById('new-btn').onclick=async()=>{
+  const button=document.getElementById('new-btn');
+  const title=document.getElementById('new-title').value.trim();
+  if(!title)return note('نام نمایشی جرنی را وارد کنید.',true);
+  button.disabled=true;
+  try {
+    const result=await send(@json(route('jb.create')),{title});
+    const id=String(result?.id??'');
+    if(!/^[1-9]\d*$/.test(id)){
+      console.error('Journey Builder: create response lacks a valid numeric ID',result);
+      throw new Error('جرنی ساخته شد اما پاسخ سرور شناسه معتبر ندارد. برای جلوگیری از ساخت تکراری، فهرست را تازه‌سازی کنید.');
+    }
+    window.location.assign(builderUrlPattern.replace('__FLOW__',encodeURIComponent(id)));
+  } catch(e){note(e.message,true);button.disabled=false;}
+};
 const deleteUrlPattern=@json(route('jb.delete',['id'=>'__FLOW__']));
 const restoreUrlPattern=@json(route('jb.restore',['id'=>'__FLOW__']));
 document.querySelectorAll('.delete-flow').forEach(btn=>btn.onclick=async()=>{
